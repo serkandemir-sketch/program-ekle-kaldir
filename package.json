@@ -1,0 +1,69 @@
+{
+  "name": "program-ekle-kaldir",
+  "productName": "Program Ekle Kaldır",
+  "version": "1.0.0",
+  "description": "Windows için program ekle / kaldır aracı",
+  "main": "main.js",
+  "author": "serkandemir-sketch",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/serkandemir-sketch/program-ekle-kaldir.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "dist": "node scripts/make-icon.js && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.serkandemir.programeklekaldir",
+    "productName": "Program Ekle Kaldır",
+    "artifactName": "Program-Ekle-Kaldir-Kurulum-${version}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Program Ekle Kaldır",
+      "language": "1055"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "serkandemir-sketch",
+        "repo": "program-ekle-kaldir",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

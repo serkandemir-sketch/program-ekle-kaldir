@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>Program Ekle Kaldır</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="../build/icon.png" alt="">
+    <div>
+      <h1>Program Ekle Kaldır</h1>
+      <span id="ver" class="muted"></span>
+    </div>
+  </div>
+  <nav>
+    <button class="tab active" data-tab="programs">Yüklü Programlar</button>
+    <button class="tab" data-tab="store">Mağaza Uygulamaları</button>
+    <button class="tab" data-tab="add">Program Ekle</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Yüklü programlar -->
+  <section id="programs" class="panel active">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Program ara (ad veya yayıncı)…" autofocus>
+      <select id="sort">
+        <option value="name">Ada göre</option>
+        <option value="size">Boyuta göre</option>
+        <option value="date">Kurulum tarihine göre</option>
+        <option value="publisher">Yayıncıya göre</option>
+      </select>
+      <button id="refresh" class="ghost" title="Listeyi yenile">⟳ Yenile</button>
+    </div>
+    <div id="summary" class="muted"></div>
+    <div id="list" class="list"></div>
+  </section>
+
+  <!-- Mağaza -->
+  <section id="store" class="panel">
+    <div class="toolbar">
+      <input id="sq" type="search" placeholder="Uygulama ara…">
+      <button id="srefresh" class="ghost">⟳ Yenile</button>
+    </div>
+    <div id="ssummary" class="muted"></div>
+    <div id="slist" class="list"></div>
+  </section>
+
+  <!-- Ekle -->
+  <section id="add" class="panel">
+    <div class="card">
+      <h2>Kurulum dosyasından yükle</h2>
+      <p class="muted">Bilgisayarınızdaki bir <b>.exe</b> veya <b>.msi</b> kurulum dosyasını seçip çalıştırın.</p>
+      <button id="pick" class="primary">Dosya seç ve kur…</button>
+      <span id="pickmsg" class="muted"></span>
+    </div>
+    <div class="card">
+      <h2>İnternetten bul ve yükle <span class="badge">winget</span></h2>
+      <p class="muted">Windows Paket Yöneticisi ile binlerce programı arayıp tek tıkla kurabilirsiniz (ör. chrome, vlc, 7zip).</p>
+      <form id="wform" class="toolbar">
+        <input id="wq" type="search" placeholder="Program adı yazın…">
+        <button class="primary" type="submit">Ara</button>
+      </form>
+      <div id="wmsg" class="muted"></div>
+      <div id="wlist" class="list"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
