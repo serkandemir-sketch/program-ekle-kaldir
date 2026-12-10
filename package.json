@@ -1,7 +1,7 @@
 {
   "name": "program-ekle-kaldir",
   "productName": "Program Ekle Kaldır",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Windows için program ekle/kaldır, disk temizleme ve bakım aracı",
   "main": "main.js",
   "author": "serkandemir-sketch",

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
 <title>Program Ekle Kaldır</title>
+<script src="theme-boot.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,9 +28,13 @@
     <button class="tab" data-tab="analyzer">📊 Disk Analizi</button>
     <button class="tab" data-tab="regclean">🔧 Kayıt Defteri</button>
     <button class="tab" data-tab="sysinfo">🖥 Sistem Bilgisi</button>
+    <div class="navgroup">Donanım</div>
+    <button class="tab" data-tab="hardware">🌡 Donanım İzleme</button>
+    <button class="tab" data-tab="rgb">🌈 RGB Aydınlatma</button>
   </nav>
   <div class="side-foot">
     <div id="updBox" class="updbox" hidden></div>
+    <button id="themeBtn" class="ghost small">🎨 Tema değiştir</button>
     <div id="adminState" class="muted"></div>
     <button id="relaunchAdmin" class="ghost small" hidden>🛡 Yönetici olarak aç</button>
   </div>
@@ -198,6 +203,62 @@
     <div class="live" id="live"></div>
     <div id="sysBody"><div class="spinner"></div></div>
   </section>
+
+  <!-- ================= Donanım ================= -->
+  <section id="hardware" class="panel scroll">
+    <div class="head"><h2>Donanım İzleme</h2><p class="muted">İşlemci, bellek, ekran kartı ve anakart ayrıntıları; canlı kaynak kullanımı, sıcaklıklar ve fanlar.</p></div>
+    <div class="subtabs" id="hwTabs">
+      <button class="sub active" data-hw="live">📈 Canlı</button>
+      <button class="sub" data-hw="cpu">🧠 İşlemci</button>
+      <button class="sub" data-hw="mem">🧮 Bellek</button>
+      <button class="sub" data-hw="gpu">🎮 Ekran kartı</button>
+      <button class="sub" data-hw="board">🧩 Anakart &amp; BIOS</button>
+      <button class="sub" data-hw="sensors">🌡 Sıcaklık &amp; Fanlar</button>
+    </div>
+    <div id="hw-live" class="subpanel">
+      <div class="hw-live" id="meters"></div>
+      <div class="card"><h3>Çekirdek başına kullanım</h3><div class="cores" id="cores"></div></div>
+      <div class="hw-grid">
+        <div class="card"><h3>En çok işlemci kullananlar</h3><div id="topCpu"></div></div>
+        <div class="card"><h3>En çok bellek kullananlar</h3><div id="topMem"></div></div>
+      </div>
+    </div>
+    <div id="hw-cpu" class="subpanel" hidden></div>
+    <div id="hw-mem" class="subpanel" hidden></div>
+    <div id="hw-gpu" class="subpanel" hidden></div>
+    <div id="hw-board" class="subpanel" hidden></div>
+    <div id="hw-sensors" class="subpanel" hidden>
+      <div id="sensorTools"></div>
+      <div class="card"><h3>Sensörler</h3><div id="sensorList"><div class="muted">Bekleniyor…</div></div></div>
+    </div>
+  </section>
+
+  <!-- ================= RGB ================= -->
+  <section id="rgb" class="panel scroll">
+    <div class="head"><h2>RGB Aydınlatma</h2><p class="muted">Klavye, fare, RAM, anakart, ekran kartı ve LED şeritlerin ışıkları. Çoğu marka OpenRGB üzerinden tek yerden yönetilir.</p></div>
+    <div id="rgbState"></div>
+    <div class="card" id="rgbControls" hidden>
+      <h3>Renk ve efekt</h3>
+      <div class="row">
+        <div class="swatches" id="swatches"></div>
+        <input type="color" id="rgbColor" value="#7c3aed" title="Özel renk">
+      </div>
+      <div class="row"><span class="muted">Parlaklık</span><input type="range" id="rgbBright" min="5" max="100" value="100" style="width:220px"><span id="rgbBrightV" class="muted">%100</span></div>
+      <div class="row">
+        <button class="primary" id="rgbApply">Seçili cihazlara uygula</button>
+        <button class="ghost" data-fx="rainbow">🌈 Gökkuşağı</button>
+        <button class="ghost" data-fx="cycle">🎨 Renk döngüsü</button>
+        <button class="ghost" data-fx="breath">💨 Nefes</button>
+        <button class="ghost" id="rgbOff">⚫ Işıkları kapat</button>
+      </div>
+      <p class="muted">Efektler bu program açıkken çalışır. Kalıcı efekt ve profil için OpenRGB penceresini kullanabilirsiniz.</p>
+    </div>
+    <div class="card" id="rgbDevCard" hidden>
+      <div class="row"><h3 style="flex:1">Cihazlar</h3><label class="chk"><input type="checkbox" id="rgbAll" checked> Tümünü seç</label><button class="ghost small" id="rgbRefresh">⟳</button></div>
+      <div id="rgbDevices" class="list static"></div>
+    </div>
+  </section>
+
 </main>
 
 <div id="modal" class="modal" hidden>
@@ -210,9 +271,11 @@
 <div id="toast"></div>
 
 <script src="common.js"></script>
+<script src="themes.js"></script>
 <script src="programs.js"></script>
 <script src="maint.js"></script>
 <script src="tools.js"></script>
 <script src="advanced.js"></script>
+<script src="hardware.js"></script>
 </body>
 </html>

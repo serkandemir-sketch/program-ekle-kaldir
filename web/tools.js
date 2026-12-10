@@ -27,7 +27,7 @@ function renderCats() {
     const s = scans[c.id];
     if (s && s.exists === false) continue;
     if (c.group !== grp) { grp = c.group; html += `<div class="group-title">${esc(grp)}</div>`; }
-    const size = !s ? '' : s.state === 'scanning' ? '<span class="spinner inline"></span>' : s.size < 0 ? '?' : fmtBytes(s.size);
+    const size = !s ? '' : s.state === 'scanning' ? '<span class="spinner inline"></span>' : s.size < 0 ? '?' : s.denied && !s.size ? '<span class="muted" title="Bu klasörleri ölçmek için yönetici izni gerekli">Yönetici izni gerekli</span>' : fmtBytes(s.size);
     const status = s && s.result ? `<div class="meta ${s.result.bad ? 'status-bad' : 'status-ok'}">${esc(s.result.text)}</div>` : '';
     const tags = (c.admin && !IS_ADMIN ? '<span class="tag info" title="Temizlemek için yönetici izni istenir">yönetici</span>' : '') +
       (s && s.denied ? '<span class="tag warn" title="Bazı klasörler okunamadı; gerçek boyut daha büyük olabilir">eksik ölçüm</span>' : '') +

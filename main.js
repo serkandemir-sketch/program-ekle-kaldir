@@ -11,7 +11,7 @@ app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 app.commandLine.appendSwitch('disable-renderer-backgrounding');
 
 const updater = require('./lib/updater');
-for (const m of ['programs', 'cleaner', 'analyzer', 'sysinfo', 'maintenance', 'tracer', 'regclean', 'backup', 'updater']) {
+for (const m of ['programs', 'cleaner', 'analyzer', 'sysinfo', 'maintenance', 'tracer', 'regclean', 'backup', 'updater', 'hardware', 'openrgb']) {
   require('./lib/' + m).register(ipcMain, ctx);
 }
 

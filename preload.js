@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 // Sadece uygulamanın kendi kanallarına izin ver
-const OK = /^(app|prog|store|add|winget|clean|an|sys|st|ext|bloat|priv|trace|reg|bk):[a-z-]+$/;
+const OK = /^(app|prog|store|add|winget|clean|an|sys|st|ext|bloat|priv|trace|reg|bk|hw|rgb):[a-z-]+$/;
 
 contextBridge.exposeInMainWorld('api', {
   invoke: (ch, ...args) => {

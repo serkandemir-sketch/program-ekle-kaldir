@@ -55,6 +55,7 @@ function showTab(id) {
   $$('.tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === id));
   $$('.panel').forEach((p) => p.classList.toggle('active', p.id === id));
   if (!loaded.has(id) && tabHooks[id]) { loaded.add(id); tabHooks[id](); }
+  window.dispatchEvent(new CustomEvent('tabchange', { detail: id }));
 }
 $$('.tab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
