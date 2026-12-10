@@ -7,24 +7,38 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<aside>
   <div class="brand">
     <img src="../build/icon.png" alt="">
-    <div>
-      <h1>Program Ekle Kaldır</h1>
-      <span id="ver" class="muted"></span>
-    </div>
+    <div><h1>Program Ekle Kaldır</h1><span id="ver" class="muted"></span></div>
   </div>
   <nav>
-    <button class="tab active" data-tab="programs">Yüklü Programlar</button>
-    <button class="tab" data-tab="store">Mağaza Uygulamaları</button>
-    <button class="tab" data-tab="add">Program Ekle</button>
+    <div class="navgroup">Programlar</div>
+    <button class="tab active" data-tab="programs">🗂 Yüklü Programlar</button>
+    <button class="tab" data-tab="store">🛍 Mağaza Uygulamaları</button>
+    <button class="tab" data-tab="add">➕ Program Ekle</button>
+    <div class="navgroup">Bakım</div>
+    <button class="tab" data-tab="updates">⬆ Güncellemeler</button>
+    <button class="tab" data-tab="startup">🚀 Başlangıç</button>
+    <button class="tab" data-tab="extensions">🧩 Tarayıcı Eklentileri</button>
+    <button class="tab" data-tab="debloat">🧹 Windows Sadeleştirme</button>
+    <div class="navgroup">Araçlar</div>
+    <button class="tab" data-tab="cleaner">💽 Disk Temizleme</button>
+    <button class="tab" data-tab="analyzer">📊 Disk Analizi</button>
+    <button class="tab" data-tab="regclean">🔧 Kayıt Defteri</button>
+    <button class="tab" data-tab="sysinfo">🖥 Sistem Bilgisi</button>
   </nav>
-</header>
+  <div class="side-foot">
+    <div id="updBox" class="updbox" hidden></div>
+    <div id="adminState" class="muted"></div>
+    <button id="relaunchAdmin" class="ghost small" hidden>🛡 Yönetici olarak aç</button>
+  </div>
+</aside>
 
 <main>
-  <!-- Yüklü programlar -->
+  <!-- ================= Yüklü programlar ================= -->
   <section id="programs" class="panel active">
+    <div class="head"><h2>Yüklü Programlar</h2><p class="muted">Kaldırdıktan sonra kalan dosya ve kayıtlar otomatik taranır.</p></div>
     <div class="toolbar">
       <input id="q" type="search" placeholder="Program ara (ad veya yayıncı)…" autofocus>
       <select id="sort">
@@ -33,44 +47,172 @@
         <option value="date">Kurulum tarihine göre</option>
         <option value="publisher">Yayıncıya göre</option>
       </select>
-      <button id="refresh" class="ghost" title="Listeyi yenile">⟳ Yenile</button>
+      <button id="refresh" class="ghost" title="Listeyi yenile (F5)">⟳</button>
+      <button id="export" class="ghost" title="Listeyi Excel'e (CSV) aktar">⤓ Dışa aktar</button>
+    </div>
+    <div class="batchbar" id="batchbar" hidden>
+      <span id="batchCount"></span>
+      <label class="chk"><input type="checkbox" id="batchQuiet"> Mümkünse sessiz kaldır</label>
+      <button id="batchGo" class="danger solid">Seçilenleri kaldır</button>
+      <button id="batchClear" class="ghost">Seçimi temizle</button>
     </div>
     <div id="summary" class="muted"></div>
     <div id="list" class="list"></div>
   </section>
 
-  <!-- Mağaza -->
+  <!-- ================= Mağaza ================= -->
   <section id="store" class="panel">
+    <div class="head"><h2>Mağaza Uygulamaları</h2><p class="muted">Microsoft Store'dan kurulan (bu kullanıcıya ait) uygulamalar.</p></div>
     <div class="toolbar">
       <input id="sq" type="search" placeholder="Uygulama ara…">
-      <button id="srefresh" class="ghost">⟳ Yenile</button>
+      <button id="srefresh" class="ghost">⟳</button>
     </div>
     <div id="ssummary" class="muted"></div>
     <div id="slist" class="list"></div>
   </section>
 
-  <!-- Ekle -->
-  <section id="add" class="panel">
+  <!-- ================= Ekle ================= -->
+  <section id="add" class="panel scroll">
+    <div class="head"><h2>Program Ekle</h2></div>
+    <label class="chk card-lite"><input type="checkbox" id="traceOn" checked>
+      <span><b>Kurulumu izle</b> <span class="muted">· Kurulum öncesi ve sonrası dosya/kayıt defteri karşılaştırılır; program ileride iz bırakmadan kaldırılabilir. (Kurulum ~1 dk uzar.)</span></span></label>
+    <div id="traceMsg" class="progress"></div>
     <div class="card">
-      <h2>Kurulum dosyasından yükle</h2>
+      <h3>Kurulum dosyasından yükle</h3>
       <p class="muted">Bilgisayarınızdaki bir <b>.exe</b> veya <b>.msi</b> kurulum dosyasını seçip çalıştırın.</p>
-      <button id="pick" class="primary">Dosya seç ve kur…</button>
-      <span id="pickmsg" class="muted"></span>
+      <div class="row"><button id="pick" class="primary">Dosya seç ve kur…</button><span id="pickmsg" class="muted"></span></div>
     </div>
     <div class="card">
-      <h2>İnternetten bul ve yükle <span class="badge">winget</span></h2>
-      <p class="muted">Windows Paket Yöneticisi ile binlerce programı arayıp tek tıkla kurabilirsiniz (ör. chrome, vlc, 7zip).</p>
+      <h3>İnternetten bul ve yükle <span class="badge">winget</span></h3>
+      <p class="muted">Windows Paket Yöneticisi ile binlerce programı arayıp tek tıkla kurun (ör. chrome, vlc, 7zip).</p>
       <form id="wform" class="toolbar">
         <input id="wq" type="search" placeholder="Program adı yazın…">
         <button class="primary" type="submit">Ara</button>
       </form>
       <div id="wmsg" class="muted"></div>
-      <div id="wlist" class="list"></div>
+      <div id="wlist" class="list static"></div>
     </div>
+    <div class="card">
+      <h3>Elle izleme</h3>
+      <p class="muted">Kurulumu başka yoldan yapacaksanız: önce "İzlemeyi başlat"a basın, kurulumu yapın, bitince "İzlemeyi bitir"e basın.</p>
+      <div class="row"><button id="traceStart" class="ghost">● İzlemeyi başlat</button><button id="traceStop" class="primary" disabled>■ İzlemeyi bitir</button></div>
+    </div>
+    <div class="card">
+      <h3>Kayıtlı kurulum izlemeleri</h3>
+      <div id="traceList" class="list static"></div>
+    </div>
+  </section>
+
+  <!-- ================= Güncellemeler ================= -->
+  <section id="updates" class="panel">
+    <div class="head"><h2>Program Güncellemeleri</h2><p class="muted">winget ile eski sürümde kalan programlar bulunur ve güncellenir.</p></div>
+    <div class="toolbar"><button id="updScan" class="primary">Güncellemeleri denetle</button><button id="updAll" class="ghost" disabled>Tümünü güncelle</button><span id="updMsg" class="muted"></span></div>
+    <div id="updList" class="list"></div>
+  </section>
+
+  <!-- ================= Başlangıç ================= -->
+  <section id="startup" class="panel">
+    <div class="head"><h2>Başlangıç Programları</h2><p class="muted">Windows açılırken otomatik çalışanlar. Kapatmak programı silmez; Görev Yöneticisi ile aynı ayarı kullanır.</p></div>
+    <div class="toolbar"><input id="stq" type="search" placeholder="Ara…"><button id="stRefresh" class="ghost">⟳</button></div>
+    <div id="stList" class="list"></div>
+  </section>
+
+  <!-- ================= Eklentiler ================= -->
+  <section id="extensions" class="panel">
+    <div class="head"><h2>Tarayıcı Eklentileri</h2><p class="muted">Chrome, Edge ve Brave eklentileri. Mağaza dışı, geniş izinli veya politikayla zorlanan eklentiler işaretlenir.</p></div>
+    <div class="toolbar"><input id="exq" type="search" placeholder="Ara…"><button id="exRefresh" class="ghost">⟳</button></div>
+    <div id="exList" class="list"></div>
+  </section>
+
+  <!-- ================= Debloat ================= -->
+  <section id="debloat" class="panel scroll">
+    <div class="head"><h2>Windows Sadeleştirme</h2><p class="muted">Önceden yüklü gereksiz uygulamaları kaldırın, reklam ve izleme ayarlarını kapatın.</p></div>
+    <div class="card">
+      <h3>Gizlilik ve reklam ayarları</h3>
+      <div id="privList" class="list static"></div>
+    </div>
+    <div class="card">
+      <h3>Önceden yüklü uygulamalar</h3>
+      <div class="row"><button id="blSelRec" class="ghost small">Önerilenleri seç</button><button id="blSelNone" class="ghost small">Seçimi kaldır</button>
+        <label class="chk"><input type="checkbox" id="blAll"> Yeni kullanıcı hesapları için de kaldır (yönetici)</label></div>
+      <div id="blList" class="grid2"></div>
+      <div class="row"><button id="blGo" class="danger solid">Seçilenleri kaldır</button><span id="blMsg" class="muted"></span></div>
+    </div>
+  </section>
+
+  <!-- ================= Disk temizleme ================= -->
+  <section id="cleaner" class="panel">
+    <div class="head"><h2>Disk Temizleme</h2><p class="muted">C: sürücüsünde gereksiz yer kaplayanlar. Her kategoriye tıklayıp ayrıntısını görebilirsiniz.</p></div>
+    <div id="drives" class="drives"></div>
+    <div class="toolbar">
+      <button id="clScan" class="primary">🔍 Tara</button>
+      <button id="clRun" class="danger solid" disabled>🧹 Seçilenleri temizle</button>
+      <span id="clTotal" class="muted"></span>
+    </div>
+    <div id="clList" class="list"></div>
+  </section>
+
+  <!-- ================= Disk analizi ================= -->
+  <section id="analyzer" class="panel">
+    <div class="head"><h2>Disk Analizi</h2><p class="muted">Diskte neyin ne kadar yer kapladığını, en büyük dosyaları ve kopya dosyaları bulun. Silinen dosyalar Geri Dönüşüm Kutusu'na gider.</p></div>
+    <div class="toolbar">
+      <select id="anRoot"></select>
+      <button id="anScan" class="primary">🔍 Tara</button>
+      <button id="anCancel" class="ghost" hidden>Durdur</button>
+      <span id="anMsg" class="progress"></span>
+    </div>
+    <div class="subtabs" id="anTabs" hidden>
+      <button class="sub active" data-sub="tree">📁 Klasörler</button>
+      <button class="sub" data-sub="big">📦 En büyük dosyalar</button>
+      <button class="sub" data-sub="dups">👯 Kopya dosyalar</button>
+    </div>
+    <div id="anTree" class="subpanel">
+      <div id="crumbs" class="crumbs"></div>
+      <div id="treeList" class="list"></div>
+    </div>
+    <div id="anBig" class="subpanel" hidden>
+      <div class="toolbar"><input id="bigq" type="search" placeholder="Dosya adı veya uzantı filtrele (ör. .iso)"><button id="bigDel" class="danger solid" disabled>Seçilenleri sil</button></div>
+      <div id="bigList" class="list"></div>
+    </div>
+    <div id="anDups" class="subpanel" hidden>
+      <div class="toolbar"><button id="dupScan" class="primary">Kopyaları bul</button><button id="dupAuto" class="ghost" disabled>Her gruptan en yeniyi tut, diğerlerini seç</button><button id="dupDel" class="danger solid" disabled>Seçilenleri sil</button><span id="dupMsg" class="progress"></span></div>
+      <div id="dupList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- ================= Kayıt defteri ================= -->
+  <section id="regclean" class="panel">
+    <div class="head"><h2>Kayıt Defteri Temizleyici</h2><p class="muted">Sadece artık var olmayan dosya ve klasörlere işaret eden kayıtlar bulunur. Silmeden önce her şey otomatik yedeklenir.</p></div>
+    <div class="toolbar">
+      <button id="rgScan" class="primary">🔍 Tara</button>
+      <button id="rgClean" class="danger solid" disabled>Seçilenleri temizle</button>
+      <button id="rgBackups" class="ghost">🗄 Yedekler</button>
+      <span id="rgMsg" class="muted"></span>
+    </div>
+    <div id="rgList" class="list"></div>
+  </section>
+
+  <!-- ================= Sistem bilgisi ================= -->
+  <section id="sysinfo" class="panel scroll">
+    <div class="head"><h2>Sistem Bilgisi</h2></div>
+    <div class="live" id="live"></div>
+    <div id="sysBody"><div class="spinner"></div></div>
   </section>
 </main>
 
+<div id="modal" class="modal" hidden>
+  <div class="dialog">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <div class="row end" id="mButtons"></div>
+  </div>
+</div>
 <div id="toast"></div>
-<script src="app.js"></script>
+
+<script src="common.js"></script>
+<script src="programs.js"></script>
+<script src="maint.js"></script>
+<script src="tools.js"></script>
+<script src="advanced.js"></script>
 </body>
 </html>
