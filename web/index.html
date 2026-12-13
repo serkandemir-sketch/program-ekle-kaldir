@@ -16,6 +16,7 @@
   <nav>
     <div class="navgroup">Programlar</div>
     <button class="tab active" data-tab="programs">🗂 Yüklü Programlar</button>
+    <button class="tab" data-tab="footprint">📏 Program Boyutları</button>
     <button class="tab" data-tab="store">🛍 Mağaza Uygulamaları</button>
     <button class="tab" data-tab="add">➕ Program Ekle</button>
     <div class="navgroup">Bakım</div>
@@ -259,6 +260,22 @@
     </div>
   </section>
 
+  <!-- ================= Program boyutları ================= -->
+  <section id="footprint" class="panel">
+    <div class="head"><h2>Program Boyutları</h2><p class="muted">Programların gerçekte kapladığı yer: kurulum klasörü, kullanıcı verileri, önbellek ve sanal makineler (VMware, VirtualBox, Hyper-V, WSL, Docker). Hiçbir şey silinmez.</p></div>
+    <div class="toolbar">
+      <button id="fpScan" class="primary">📏 Boyutları ölç</button>
+      <button id="fpCancel" class="ghost" hidden>Durdur</button>
+      <input id="fpq" type="search" placeholder="Program veya sanal makine ara (ör. vmware)…">
+    </div>
+    <div id="fpMsg" class="progress"></div>
+    <div class="subtabs">
+      <button class="sub active" data-fp="apps">🗂 Programlar</button>
+      <button class="sub" data-fp="vms">🖥 Sanal makineler <span id="fpVmCount"></span></button>
+    </div>
+    <div id="fpLegend" class="legend"></div>
+    <div id="fpList" class="list"><div class="empty">Henüz ölçüm yapılmadı. "Boyutları ölç" düğmesine basın; diskin doluluğuna göre birkaç dakika sürebilir.</div></div>
+  </section>
 </main>
 
 <div id="modal" class="modal" hidden>
@@ -277,5 +294,6 @@
 <script src="tools.js"></script>
 <script src="advanced.js"></script>
 <script src="hardware.js"></script>
+<script src="footprint.js"></script>
 </body>
 </html>
